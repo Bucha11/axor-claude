@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.1 — Unreleased (dated when tagged)
+## 0.5.1 — 2026-12-06
 
 ### Added
 - `ClaudeCodeExecutor(http_client=...)`: an `httpx.AsyncClient` the Anthropic
