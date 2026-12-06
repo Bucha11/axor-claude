@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1 — Unreleased (dated when tagged)
+
+### Added
+- `ClaudeCodeExecutor(http_client=...)`: an `httpx.AsyncClient` the Anthropic
+  SDK sends through (proxies, custom transports, recorded fixtures). The caller
+  owns and closes it. With `base_url=` it points the executor at any
+  Anthropic-compatible endpoint (DeepSeek, Kimi, Qwen, GLM, MiniMax, a local
+  server). Before, the only way was to replace the private `_client`.
+
 ## 0.5.0 — 2026-12-01
 
 A minor bump: the dependency ranges changed. 0.4.0 and 0.4.1 were never
