@@ -161,6 +161,19 @@ executor = ClaudeCodeExecutor(
 )
 ```
 
+### Another endpoint or HTTP client
+
+```python
+import httpx
+
+executor = ClaudeCodeExecutor(
+    api_key="...",
+    model="<the endpoint's model id>",
+    base_url="https://api.deepseek.com/anthropic",  # any Anthropic-compatible endpoint
+    http_client=httpx.AsyncClient(proxy="http://proxy:3128"),  # you close it
+)
+```
+
 ---
 
 ## Control Plane

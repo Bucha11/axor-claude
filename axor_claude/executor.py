@@ -21,11 +21,14 @@ Tool loop architecture:
 """
 
 import asyncio
-from typing import Any, AsyncIterator
+from typing import TYPE_CHECKING, Any, AsyncIterator
 
 from axor_core.contracts.envelope import ExecutionEnvelope
 from axor_core.contracts.invokable import Invokable
 from axor_core.contracts.result import ExecutorEvent, ExecutorEventKind
+
+if TYPE_CHECKING:
+    import httpx
 
 from axor_claude.events import StreamNormalizer
 from axor_claude.tool_definitions import build_tool_definitions
@@ -139,7 +142,12 @@ class ClaudeCodeExecutor(Invokable):
         api_key:    Anthropic API key. None → reads ANTHROPIC_API_KEY env var.
         model:      Claude model. Default: claude-sonnet-4-6
         max_tokens: Max tokens per response. Default: 8192
-        base_url:   Optional custom API base URL.
+        base_url:   Optional custom API base URL (an Anthropic-compatible
+                    endpoint). None → the SDK default (``ANTHROPIC_BASE_URL``
+                    or api.anthropic.com).
+        http_client: Optional ``httpx.AsyncClient`` the Anthropic SDK sends
+                    through (proxies, custom transports, recorded fixtures).
+                    The caller owns it and closes it.
     """
 
     def __init__(
@@ -151,6 +159,7 @@ class ClaudeCodeExecutor(Invokable):
         system_prompt: str | None = None,
         max_retries: int = 2,
         enable_prompt_cache: bool = True,
+        http_client: httpx.AsyncClient | None = None,
     ) -> None:
         try:
             import anthropic
@@ -173,6 +182,7 @@ class ClaudeCodeExecutor(Invokable):
             api_key=api_key,
             max_retries=max_retries,
             **({"base_url": base_url} if base_url else {}),
+            **({"http_client": http_client} if http_client is not None else {}),
         )
 
         # bus is stable across executions to avoid callback/drain races
